@@ -41,6 +41,11 @@ namespace MaterialHotReload.EditorTools
             get { return Path.Combine(SceneRoot, "versions"); }
         }
 
+        public static string SceneBuildStagingRoot
+        {
+            get { return Path.Combine(Path.Combine(Path.Combine(ProjectRoot, "Temp"), "MaterialHotReload"), "scene"); }
+        }
+
         public static string PersistedSceneManifestPath
         {
             get { return Path.Combine(SceneRoot, "current.json"); }
@@ -83,9 +88,8 @@ namespace MaterialHotReload.EditorTools
                 throw new InvalidOperationException("The bound scene has unsaved changes. Save it before building.");
             }
 
-            string root = HotReloadPaths.SceneRoot;
             string versions = HotReloadPaths.SceneVersionsRoot;
-            string staging = Path.Combine(Path.Combine(root, ".staging"), Guid.NewGuid().ToString("N"));
+            string staging = Path.Combine(HotReloadPaths.SceneBuildStagingRoot, Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(staging);
             Directory.CreateDirectory(versions);
 
